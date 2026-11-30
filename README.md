@@ -1,5 +1,7 @@
 # Sig-TS-DPID: Delay-Compensated Conformal Risk Control Under Non-Stationary Microstructure Regimes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24700165.svg)](https://doi.org/10.5281/zenodo.24700165)
+
 **Working Paper (2026, 14 Pages):** Download PDF *(manuscript available upon academic request)*  
 **Author:** Mehrdad Dastouri ([Website](https://mehrdaddastouri.github.io/) · [ORCID](https://orcid.org/0009-0003-7959-770X) · [SSRN Author Page](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=14097988))
 
