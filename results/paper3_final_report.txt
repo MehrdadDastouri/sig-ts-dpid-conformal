@@ -1,0 +1,90 @@
+=== PAPER 3 FINAL LOCKED BENCHMARKS (138.4s) ===
+
+[EXP 1] Path Signatures + asinh Stabilization:
+  h1_5m: HAR-Micro Ridge=0.6052 | Raw-Sig=0.7416 (Crash 1.625) | asinh-Sig Ridge=0.5973 (DM=-4.68, p=2.9e-06)
+  h1_5m: HAR-Micro LGBM=0.5812 | asinh-Sig LGBM=0.5813 (DM=+0.03, p=9.8e-01)
+  h12_1h: HAR-Micro Ridge=0.5924 | Raw-Sig=0.5938 (Crash 0.726) | asinh-Sig Ridge=0.5909 (DM=-1.41, p=1.6e-01)
+  h12_1h: HAR-Micro LGBM=0.5919 | asinh-Sig LGBM=0.5900 (DM=-2.48, p=1.3e-02)
+
+[EXP 2] 1h log-RV 90% Intervals (Sig-TS-DPID vs Key Baselines):
+  -- Aug_Full --
+    Raw Sig-LGBM QR      | Cov=83.60% | WLoc= 50.7% | Strk=32 | W=1.710 | Wink=2.763
+    Asym Split CQR       | Cov=89.42% | WLoc= 55.9% | Strk=28 | W=1.942 | Wink=2.751
+    Delayed Rolling      | Cov=88.21% | WLoc= 60.8% | Strk=24 | W=1.992 | Wink=2.664
+    Delayed NexCP        | Cov=87.75% | WLoc= 72.2% | Strk=20 | W=1.921 | Wink=2.677
+    Naive Delayed ACI    | Cov=87.20% | WLoc= 73.6% | Strk=20 | W=1.945 | Wink=2.789
+    Fixed QT (0.15)      | Cov=89.90% | WLoc= 75.3% | Strk=24 | W=1.981 | Wink=2.609
+    Fixed QT (0.75)      | Cov=90.11% | WLoc= 80.9% | Strk=19 | W=2.135 | Wink=2.789
+    Single-Int (Ratchet) | Cov=92.10% | WLoc= 78.8% | Strk=19 | W=2.226 | Wink=2.671
+    Sig-TS-DPID (Ours)   | Cov=89.87% | WLoc= 77.1% | Strk=22 | W=1.977 | Wink=2.601
+  -- Aug_Crash_1_5 --
+    Raw Sig-LGBM QR      | Cov=73.75% | WLoc= 34.0% | Strk=32 | W=1.818 | Wink=4.048
+    Asym Split CQR       | Cov=82.08% | WLoc= 43.1% | Strk=28 | W=2.050 | Wink=3.906
+    Delayed Rolling      | Cov=89.38% | WLoc= 68.8% | Strk=23 | W=2.380 | Wink=3.372
+    Delayed NexCP        | Cov=89.10% | WLoc= 70.1% | Strk=20 | W=2.389 | Wink=3.384
+    Naive Delayed ACI    | Cov=88.61% | WLoc= 70.8% | Strk=20 | W=2.382 | Wink=3.417
+    Fixed QT (0.15)      | Cov=87.85% | WLoc= 66.7% | Strk=24 | W=2.180 | Wink=3.419
+    Fixed QT (0.75)      | Cov=90.35% | WLoc= 72.2% | Strk=18 | W=2.519 | Wink=3.431
+    Single-Int (Ratchet) | Cov=91.32% | WLoc= 74.3% | Strk=19 | W=2.501 | Wink=3.255
+    Sig-TS-DPID (Ours)   | Cov=87.43% | WLoc= 68.8% | Strk=22 | W=2.188 | Wink=3.379
+  -- Sep_Stat --
+    Raw Sig-LGBM QR      | Cov=85.68% | WLoc= 69.1% | Strk=32 | W=1.743 | Wink=2.496
+    Asym Split CQR       | Cov=91.86% | WLoc= 79.2% | Strk=15 | W=1.975 | Wink=2.471
+    Delayed Rolling      | Cov=89.44% | WLoc= 77.1% | Strk=17 | W=1.937 | Wink=2.521
+    Delayed NexCP        | Cov=87.55% | WLoc= 77.1% | Strk=20 | W=1.859 | Wink=2.575
+    Naive Delayed ACI    | Cov=87.25% | WLoc= 75.3% | Strk=20 | W=1.923 | Wink=2.662
+    Fixed QT (0.15)      | Cov=90.39% | WLoc= 79.5% | Strk=12 | W=1.968 | Wink=2.466
+    Fixed QT (0.75)      | Cov=90.00% | WLoc= 79.9% | Strk=19 | W=2.137 | Wink=2.679
+    Single-Int (Ratchet) | Cov=92.35% | WLoc= 79.5% | Strk=12 | W=2.234 | Wink=2.553
+    Sig-TS-DPID (Ours)   | Cov=90.33% | WLoc= 79.5% | Strk=12 | W=1.982 | Wink=2.476
+
+[EXP 3] CPCV (15 paths) & Crash Calibration:
+  CPCV Logistic (HAR)    | Brier=0.0487+/-0.0115 | BSS=0.401 | PR=0.6533 | ROC=0.9090
+  CPCV LGBM (HAR-Micro)  | Brier=0.0474+/-0.0113 | BSS=0.418 | PR=0.6667 | ROC=0.9125
+  CPCV LGBM (asinh-Sig)  | Brier=0.0475+/-0.0114 | BSS=0.417 | PR=0.6674 | ROC=0.9123
+  Cal Aug_Full      | ECE: Raw=0.0115 | Platt=0.0169 | Iso=0.0171 | OnlineRM=0.0098 (Brier=0.0664)
+  Cal Aug_Crash_1_5 | ECE: Raw=0.0354 | Platt=0.0372 | Iso=0.0383 | OnlineRM=0.0195 (Brier=0.0619)
+  Cal Sep_Stat      | ECE: Raw=0.0079 | Platt=0.0060 | Iso=0.0067 | OnlineRM=0.0069 (Brier=0.0430)
+
+[EXP 4A] 5m (h=1) 95% Dynamic Conformal VaR:
+  -- Aug_Full --
+    EWMA-Normal 5m     | Viol= 5.00% | p_UC=0.985 | p_CC=0.000 | VaR= 34.3 | Pin=2.520
+    Sig-LGBM Gauss 5m  | Viol= 6.53% | p_UC=0.000 | p_CC=0.000 | VaR= 28.9 | Pin=2.370
+    Split CQR 5m       | Viol= 3.30% | p_UC=0.000 | p_CC=0.000 | VaR= 37.5 | Pin=2.394
+    ACI Conformal 5m   | Viol= 5.02% | p_UC=0.938 | p_CC=0.745 | VaR= 35.0 | Pin=2.403
+    Sig-TS-DPID 5m     | Viol= 4.78% | p_UC=0.343 | p_CC=0.219 | VaR= 33.3 | Pin=2.350
+  -- Aug_Crash_1_5 --
+    EWMA-Normal 5m     | Viol= 6.53% | p_UC=0.011 | p_CC=0.003 | VaR= 53.6 | Pin=4.276
+    Sig-LGBM Gauss 5m  | Viol= 9.24% | p_UC=0.000 | p_CC=0.000 | VaR= 41.3 | Pin=4.056
+    Split CQR 5m       | Viol= 4.38% | p_UC=0.267 | p_CC=0.533 | VaR= 53.6 | Pin=3.866
+    ACI Conformal 5m   | Viol= 4.93% | p_UC=0.904 | p_CC=0.956 | VaR= 60.2 | Pin=4.069
+    Sig-TS-DPID 5m     | Viol= 4.31% | p_UC=0.216 | p_CC=0.455 | VaR= 54.0 | Pin=3.906
+  -- Sep_Stat --
+    EWMA-Normal 5m     | Viol= 4.85% | p_UC=0.507 | p_CC=0.003 | VaR= 24.6 | Pin=1.813
+    Sig-LGBM Gauss 5m  | Viol= 6.46% | p_UC=0.000 | p_CC=0.000 | VaR= 21.4 | Pin=1.720
+    Split CQR 5m       | Viol= 3.08% | p_UC=0.000 | p_CC=0.000 | VaR= 27.8 | Pin=1.764
+    ACI Conformal 5m   | Viol= 5.02% | p_UC=0.935 | p_CC=0.983 | VaR= 25.7 | Pin=1.740
+    Sig-TS-DPID 5m     | Viol= 5.09% | p_UC=0.706 | p_CC=0.786 | VaR= 24.1 | Pin=1.717
+
+[EXP 4B] 1h (h=12) 95% Dynamic Conformal VaR:
+  -- Aug_Full --
+    EWMA-Normal 1h     | Viol= 6.08% | MaxLocV=24.0% | p_UC=0.000 | VaR=118.9 | Pin=11.077
+    Sig-LGBM Gauss 1h  | Viol= 6.21% | MaxLocV=27.8% | p_UC=0.000 | VaR= 99.8 | Pin=10.739
+    Split CQR 1h       | Viol= 4.39% | MaxLocV=23.3% | p_UC=0.007 | VaR=124.7 | Pin=10.591
+    Delayed Rolling 1h | Viol= 5.14% | MaxLocV=16.3% | p_UC=0.542 | VaR=139.1 | Pin=10.885
+    Fixed QT (1.50) 1h | Viol= 4.89% | MaxLocV=12.8% | p_UC=0.647 | VaR=157.1 | Pin=11.553
+    Sig-TS-DPID 1h     | Viol= 4.61% | MaxLocV=17.0% | p_UC=0.091 | VaR=133.1 | Pin=10.691
+  -- Aug_Crash_1_5 --
+    EWMA-Normal 1h     | Viol=10.49% | MaxLocV=37.5% | p_UC=0.000 | VaR=185.6 | Pin=25.712
+    Sig-LGBM Gauss 1h  | Viol=13.89% | MaxLocV=40.3% | p_UC=0.000 | VaR=124.2 | Pin=26.030
+    Split CQR 1h       | Viol=10.00% | MaxLocV=36.1% | p_UC=0.000 | VaR=155.2 | Pin=23.799
+    Delayed Rolling 1h | Viol= 6.46% | MaxLocV=25.7% | p_UC=0.015 | VaR=265.1 | Pin=22.552
+    Fixed QT (1.50) 1h | Viol= 5.69% | MaxLocV=23.6% | p_UC=0.236 | VaR=299.8 | Pin=23.837
+    Sig-TS-DPID 1h     | Viol= 7.71% | MaxLocV=29.2% | p_UC=0.000 | VaR=210.9 | Pin=22.721
+  -- Sep_Stat --
+    EWMA-Normal 1h     | Viol= 4.97% | MaxLocV=18.4% | p_UC=0.908 | VaR= 85.3 | Pin=6.315
+    Sig-LGBM Gauss 1h  | Viol= 5.30% | MaxLocV=18.1% | p_UC=0.209 | VaR= 77.9 | Pin=5.977
+    Split CQR 1h       | Viol= 2.93% | MaxLocV=13.2% | p_UC=0.000 | VaR= 97.4 | Pin=6.207
+    Delayed Rolling 1h | Viol= 5.63% | MaxLocV=18.1% | p_UC=0.008 | VaR= 85.8 | Pin=6.213
+    Fixed QT (1.50) 1h | Viol= 5.03% | MaxLocV=12.2% | p_UC=0.896 | VaR=100.9 | Pin=6.701
+    Sig-TS-DPID 1h     | Viol= 5.09% | MaxLocV=16.3% | p_UC=0.706 | VaR= 86.1 | Pin=6.089

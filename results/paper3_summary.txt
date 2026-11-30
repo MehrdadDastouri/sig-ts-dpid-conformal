@@ -1,0 +1,84 @@
+=== PAPER 3 (Sig-RACI) BENCHMARKS COMPLETED (147.3s) ===
+
+[EXP 1A] Point Forecasting (OOS Aug+Sep log-RV):
+  HAR-RV (OLS)           | RMSE=0.6108 | MAE=0.4521 | CrashRMSE=0.5848 | R2=0.7203
+  HAR-Micro (Ridge)      | RMSE=0.6054 | MAE=0.4526 | CrashRMSE=0.6249 | R2=0.7253
+  Sig-Ridge (PathSig)    | RMSE=0.7416 | MAE=0.4564 | CrashRMSE=1.6250 | R2=0.5878
+  HAR-Micro LGBM         | RMSE=0.5813 | MAE=0.4292 | CrashRMSE=0.5841 | R2=0.7467
+  Sig-LGBM (PathSig)     | RMSE=0.5813 | MAE=0.4301 | CrashRMSE=0.5760 | R2=0.7467
+  DM(Sig-LGBM vs HAR-LGBM): stat=0.01, p=9.96e-01 | DM(Sig-Ridge vs HAR-Micro): stat=1.00, p=3.17e-01
+
+[EXP 1B] 90% Conformal Intervals — Aug_Full:
+  Raw Sig-LGBM QR       | Cov=89.94% | WorstLoc= 83.3% | Streak= 6 | Width=1.874 | Winkler=2.642
+  Split CQR             | Cov=91.79% | WorstLoc= 85.4% | Streak= 6 | Width=1.994 | Winkler=2.652
+  Rolling CQR (48h)     | Cov=90.27% | WorstLoc= 85.4% | Streak= 6 | Width=1.899 | Winkler=2.646
+  NexCP (rho=0.99)      | Cov=90.04% | WorstLoc= 86.5% | Streak= 6 | Width=1.867 | Winkler=2.649
+  ACI (gamma=0.005)     | Cov=89.98% | WorstLoc= 85.1% | Streak= 6 | Width=1.867 | Winkler=2.653
+  ACI (gamma=0.050)     | Cov=89.86% | WorstLoc= 88.2% | Streak= 3 | Width=1.928 | Winkler=2.691
+  Abl: RACI-BOCPD Only  | Cov=90.12% | WorstLoc= 86.5% | Streak= 6 | Width=1.870 | Winkler=2.655
+  Abl: RACI-W1 Only     | Cov=90.14% | WorstLoc= 86.5% | Streak= 6 | Width=1.880 | Winkler=2.659
+  Sig-RACI (Ours)       | Cov=90.21% | WorstLoc= 86.8% | Streak= 6 | Width=1.887 | Winkler=2.660
+
+[EXP 1B] 90% Conformal Intervals — Aug_Crash_1_5:
+  Raw Sig-LGBM QR       | Cov=89.38% | WorstLoc= 81.9% | Streak= 5 | Width=2.016 | Winkler=2.781
+  Split CQR             | Cov=91.04% | WorstLoc= 85.4% | Streak= 5 | Width=2.137 | Winkler=2.782
+  Rolling CQR (48h)     | Cov=90.07% | WorstLoc= 82.6% | Streak= 5 | Width=2.078 | Winkler=2.787
+  NexCP (rho=0.99)      | Cov=89.79% | WorstLoc= 82.6% | Streak= 4 | Width=2.050 | Winkler=2.788
+  ACI (gamma=0.005)     | Cov=89.86% | WorstLoc= 81.2% | Streak= 5 | Width=2.062 | Winkler=2.796
+  ACI (gamma=0.050)     | Cov=89.72% | WorstLoc= 86.1% | Streak= 2 | Width=2.091 | Winkler=2.798
+  Abl: RACI-BOCPD Only  | Cov=89.93% | WorstLoc= 82.6% | Streak= 4 | Width=2.063 | Winkler=2.801
+  Abl: RACI-W1 Only     | Cov=90.00% | WorstLoc= 81.9% | Streak= 4 | Width=2.071 | Winkler=2.801
+  Sig-RACI (Ours)       | Cov=90.00% | WorstLoc= 82.6% | Streak= 4 | Width=2.063 | Winkler=2.803
+
+[EXP 1B] 90% Conformal Intervals — Sep_Stat:
+  Raw Sig-LGBM QR       | Cov=90.83% | WorstLoc= 84.7% | Streak= 4 | Width=1.928 | Winkler=2.635
+  Split CQR             | Cov=92.49% | WorstLoc= 86.8% | Streak= 4 | Width=2.048 | Winkler=2.655
+  Rolling CQR (48h)     | Cov=90.31% | WorstLoc= 85.4% | Streak= 4 | Width=1.905 | Winkler=2.639
+  NexCP (rho=0.99)      | Cov=89.84% | WorstLoc= 86.1% | Streak= 4 | Width=1.875 | Winkler=2.639
+  ACI (gamma=0.005)     | Cov=89.99% | WorstLoc= 85.1% | Streak= 4 | Width=1.886 | Winkler=2.643
+  ACI (gamma=0.050)     | Cov=89.92% | WorstLoc= 88.2% | Streak= 4 | Width=1.974 | Winkler=2.725
+  Abl: RACI-BOCPD Only  | Cov=90.08% | WorstLoc= 86.5% | Streak= 4 | Width=1.902 | Winkler=2.649
+  Abl: RACI-W1 Only     | Cov=90.02% | WorstLoc= 86.8% | Streak= 4 | Width=1.893 | Winkler=2.646
+  Sig-RACI (Ours)       | Cov=90.09% | WorstLoc= 86.8% | Streak= 4 | Width=1.911 | Winkler=2.650
+
+[EXP 1B] DM Test on Winkler (Sig-RACI vs Baselines, negative = Sig-RACI better):
+  vs Raw Sig-LGBM QR     | Aug: dm= +2.41 (p=1.59e-02) | Crash: dm= +1.21 (p=2.26e-01)
+  vs Split CQR           | Aug: dm= +0.99 (p=3.24e-01) | Crash: dm= +1.19 (p=2.34e-01)
+  vs Rolling CQR (48h)   | Aug: dm= +2.28 (p=2.25e-02) | Crash: dm= +0.88 (p=3.78e-01)
+  vs NexCP (rho=0.99)    | Aug: dm= +3.24 (p=1.18e-03) | Crash: dm= +1.91 (p=5.69e-02)
+  vs ACI (gamma=0.005)   | Aug: dm= +1.75 (p=7.93e-02) | Crash: dm= +0.51 (p=6.14e-01)
+  vs ACI (gamma=0.050)   | Aug: dm= -2.41 (p=1.59e-02) | Crash: dm= +0.10 (p=9.17e-01)
+
+[EXP 2A] CPCV (15 paths, Apr-Jul) Tail-Volatility Classification:
+  Logistic (HAR)     | Brier=0.0487+/-0.0115 | BSS=0.401 | PR-AUC=0.6533 | ROC=0.9090
+  LGBM (HAR-Micro)   | Brier=0.0474+/-0.0113 | BSS=0.418 | PR-AUC=0.6667 | ROC=0.9125
+  LGBM (Sig+Micro)   | Brier=0.0475+/-0.0114 | BSS=0.417 | PR-AUC=0.6675 | ROC=0.9123
+
+[EXP 2B] OOS Calibration (Trained Apr-Jun, Calibrated Jul):
+  Aug_Full Raw Sig-LGBM   | Brier=0.0665 | BSS=0.598 | ECE=0.0115 | LogLoss=0.2266 | PR-AUC=0.8668
+  Aug_Full Platt Scaled   | Brier=0.0670 | BSS=0.595 | ECE=0.0169 | LogLoss=0.2280 | PR-AUC=0.8668
+  Aug_Full Isotonic Cal   | Brier=0.0673 | BSS=0.593 | ECE=0.0171 | LogLoss=0.2280 | PR-AUC=0.8552
+  Sep_Stat Raw Sig-LGBM   | Brier=0.0430 | BSS=0.408 | ECE=0.0077 | LogLoss=0.1585 | PR-AUC=0.6490
+  Sep_Stat Platt Scaled   | Brier=0.0431 | BSS=0.407 | ECE=0.0061 | LogLoss=0.1585 | PR-AUC=0.6490
+  Sep_Stat Isotonic Cal   | Brier=0.0433 | BSS=0.405 | ECE=0.0068 | LogLoss=0.1592 | PR-AUC=0.6310
+
+[EXP 3] 95% Dynamic Conformal VaR — Aug_Full (target viol=5.00%):
+  EWMA-Normal VaR        | Viol= 5.00% | p_UC=0.985 | p_IND=0.000 | p_CC=0.000 | MeanVaR= 34.3bps | Pinball=2.520bps
+  Sig-LGBM Gaussian VaR  | Viol= 6.53% | p_UC=0.000 | p_IND=0.315 | p_CC=0.000 | MeanVaR= 28.9bps | Pinball=2.370bps
+  Split Conformal VaR    | Viol= 3.30% | p_UC=0.000 | p_IND=0.057 | p_CC=0.000 | MeanVaR= 37.5bps | Pinball=2.394bps
+  ACI Conformal VaR      | Viol= 5.02% | p_UC=0.938 | p_IND=0.445 | p_CC=0.745 | MeanVaR= 35.0bps | Pinball=2.403bps
+  Sig-RACI Conformal VaR | Viol= 5.02% | p_UC=0.938 | p_IND=0.236 | p_CC=0.494 | MeanVaR= 34.1bps | Pinball=2.377bps
+
+[EXP 3] 95% Dynamic Conformal VaR — Aug_Crash_1_5 (target viol=5.00%):
+  EWMA-Normal VaR        | Viol= 6.53% | p_UC=0.011 | p_IND=0.023 | p_CC=0.003 | MeanVaR= 53.6bps | Pinball=4.276bps
+  Sig-LGBM Gaussian VaR  | Viol= 9.24% | p_UC=0.000 | p_IND=0.598 | p_CC=0.000 | MeanVaR= 41.3bps | Pinball=4.056bps
+  Split Conformal VaR    | Viol= 4.38% | p_UC=0.267 | p_IND=0.881 | p_CC=0.533 | MeanVaR= 53.6bps | Pinball=3.866bps
+  ACI Conformal VaR      | Viol= 4.93% | p_UC=0.904 | p_IND=0.784 | p_CC=0.956 | MeanVaR= 60.2bps | Pinball=4.069bps
+  Sig-RACI Conformal VaR | Viol= 5.00% | p_UC=1.000 | p_IND=0.462 | p_CC=0.763 | MeanVaR= 57.3bps | Pinball=3.954bps
+
+[EXP 3] 95% Dynamic Conformal VaR — Sep_Stat (target viol=5.00%):
+  EWMA-Normal VaR        | Viol= 4.86% | p_UC=0.554 | p_IND=0.001 | p_CC=0.004 | MeanVaR= 24.6bps | Pinball=1.815bps
+  Sig-LGBM Gaussian VaR  | Viol= 6.47% | p_UC=0.000 | p_IND=0.747 | p_CC=0.000 | MeanVaR= 21.4bps | Pinball=1.722bps
+  Split Conformal VaR    | Viol= 3.09% | p_UC=0.000 | p_IND=0.059 | p_CC=0.000 | MeanVaR= 27.8bps | Pinball=1.766bps
+  ACI Conformal VaR      | Viol= 5.02% | p_UC=0.919 | p_IND=0.855 | p_CC=0.978 | MeanVaR= 25.7bps | Pinball=1.742bps
+  Sig-RACI Conformal VaR | Viol= 5.17% | p_UC=0.460 | p_IND=0.803 | p_CC=0.738 | MeanVaR= 25.3bps | Pinball=1.737bps

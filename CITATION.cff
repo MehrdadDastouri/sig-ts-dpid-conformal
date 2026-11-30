@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Delay-Compensated Conformal Risk Control Under Non-Stationary Microstructure Regimes: Stabilized Path Signatures, Two-Time-Scale Score Tracking, and Online Recalibration"
+message: "If you use this software or working paper, please cite it as below."
+type: software
+authors:
+  - family-names: Dastouri
+    given-names: Mehrdad
+    email: s.dastouri@alumni.sbu.ac.ir
+    orcid: "https://orcid.org/0009-0003-7959-770X"
+year: 2026
+url: "https://github.com/MehrdadDastouri/sig-ts-dpid-conformal"
